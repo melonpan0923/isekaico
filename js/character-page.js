@@ -56,10 +56,60 @@
     const mediaImage = active.image || active.icon;
     let mediaHTML;
     if (active.cutout) {
+      // Layered, CSS-animated effect (Ram's sphere): a sphere image plus
+      // blades on tilted, squashed orbits that spin and fade forever.
+      function orbHTML(fx) {
+        const o = fx.orb;
+        const rings = o.orbits
+          .map(
+            (ring) =>
+              '<div class="orb-ring" style="transform:rotate(' +
+              ring.tilt +
+              "deg) scaleY(" +
+              ring.squash +
+              ')">' +
+              ring.blades
+                .map(
+                  (b) =>
+                    '<div class="orb-blade" style="transform:rotate(' +
+                    b.start +
+                    'deg)"><img src="' +
+                    b.src +
+                    '" alt="" style="animation-duration:' +
+                    (360 / Math.abs(b.spin)).toFixed(3) +
+                    "s," +
+                    b.fade +
+                    "s;animation-delay:0s," +
+                    (-b.phase * b.fade).toFixed(3) +
+                    "s;animation-direction:" +
+                    (b.spin < 0 ? "reverse" : "normal") +
+                    ',normal"></div>',
+                )
+                .join("") +
+              "</div>",
+          )
+          .join("");
+        return (
+          '<div class="character-effect-orb" aria-hidden="true" style="left:' +
+          fx.left +
+          ";top:" +
+          fx.top +
+          ";width:" +
+          fx.width +
+          '"><img class="orb-sphere" src="' +
+          o.sphere +
+          '" alt="" style="width:' +
+          (o.sphereSize * 100).toFixed(2) +
+          '%">' +
+          rings +
+          "</div>"
+        );
+      }
       const effects = (active.effects || [])
-        .map(
-          (fx) =>
-            '<img class="character-effect-img" src="' +
+        .map((fx) =>
+          fx.orb
+            ? orbHTML(fx)
+            : '<img class="character-effect-img" src="' +
             fx.src +
             '" alt="" ' +
             'style="left:' +

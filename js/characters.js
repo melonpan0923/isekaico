@@ -175,8 +175,43 @@ const CHARACTERS = [
     id: "ram",
     name: "Ram",
     icon: "assets/images/home/char/ラム.webp",
-    image: "assets/images/chara/ram/pic/Ram1.png",
+    // Ram2.webp redrawn on Ram1.png's 1000x1571 canvas at the same height
+    // and head spot, so the offsets below still fit
+    image: "assets/images/chara/ram/pic/Ram2-site.webp",
     imageAspect: "1000 / 1571",
+    // the glowing sphere by her left hand, built from the wallpaper's own
+    // transparent layers (RamWallpaper "E - Crossing gusts" design.json):
+    // the sphere plus four blades on two crossing orbits, spun and faded by
+    // CSS. width is the whole 780px design canvas; the sphere is 288/780 of it.
+    effects: [
+      {
+        orb: {
+          sphere: "assets/images/chara/ram/pic/sphere/sphere.webp",
+          sphereSize: 288 / 780,
+          orbits: [
+            {
+              squash: 0.55,
+              tilt: -30,
+              blades: [
+                { src: "assets/images/chara/ram/pic/sphere/blade_1.webp", spin: 125, start: 0, fade: 2.0, phase: 0.0 },
+                { src: "assets/images/chara/ram/pic/sphere/blade_2.webp", spin: 125, start: 20, fade: 2.0, phase: 0.5 },
+              ],
+            },
+            {
+              squash: 0.55,
+              tilt: 38,
+              blades: [
+                { src: "assets/images/chara/ram/pic/sphere/blade_3.webp", spin: -100, start: 0, fade: 2.4, phase: 0.25 },
+                { src: "assets/images/chara/ram/pic/sphere/blade_4.webp", spin: -100, start: -20, fade: 2.4, phase: 0.75 },
+              ],
+            },
+          ],
+        },
+        left: "12.29%",
+        top: "57.59%",
+        width: "56.96%",
+      },
+    ],
     headX: "47.5%",
     cutout: true,
     offsetX: "33%",

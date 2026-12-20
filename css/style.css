@@ -1668,6 +1668,66 @@ am&rem.png, saved at 4x in assets/images/title/).
   animation: character-effect-float 3.2s ease-in-out infinite;
 }
 
+/* Layered orb effect (Ram's sphere, see orbHTML in js/character-page.js):
+   a square box centred on its left/top spot holding the sphere and two
+   orbit rings. Each ring is tilted and squashed (inline transform); each
+   blade wrapper holds its start angle, and the blade image inside spins a
+   full turn (orb-spin) while fading 0 -> 1 -> 0 (orb-fade), with the
+   durations, delays and direction set inline from characters.js. The
+   ".character-detail-media" prefix out-ranks the generic
+   ".character-detail-media img { width/height: 100% }" rule. */
+.character-detail-media .character-effect-orb {
+  position: absolute;
+  aspect-ratio: 1 / 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.character-detail-media .character-effect-orb .orb-sphere {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: auto;
+  translate: -50% -50%;
+  object-fit: fill;
+}
+
+.character-detail-media .character-effect-orb .orb-ring,
+.character-detail-media .character-effect-orb .orb-blade {
+  position: absolute;
+  inset: 0;
+}
+
+.character-detail-media .character-effect-orb .orb-blade img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  animation-name: orb-spin, orb-fade;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes orb-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orb-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 @keyframes character-effect-float {
   0%,
   100% {
